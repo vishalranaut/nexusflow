@@ -1,0 +1,16 @@
+[package]
+name = "nexusflow-engine"
+version = "0.1.0"
+edition = "2021"
+authors = ["NexusFlow Contributors"]
+description = "Zero-dependency Rust data processing, query, DAG scheduling, and storage engine for NexusFlow"
+license = "MIT"
+
+[dependencies]
+
+[dev-dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

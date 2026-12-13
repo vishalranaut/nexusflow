@@ -1,0 +1,43 @@
+name: NexusFlow Polyglot CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  rust-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust tests
+        working-directory: rust-engine
+        run: cargo test --verbose
+
+  java-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile and run Java tests
+        working-directory: java-worker
+        run: |
+          mkdir -p build
+          javac -d build $(find src/main/java src/test/java -name "*.java")
+          java -cp build dev.nexusflow.TestRunner
+
+  python-analytics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Python tests
+        working-directory: python-analytics
+        run: python -m unittest discover -s tests -v

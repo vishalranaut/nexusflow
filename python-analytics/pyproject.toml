@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexusflow-analytics"
+version = "0.1.0"
+description = "Zero-dependency Python 3.12 analytics, profiling, clustering, DAG orchestration, and reporting engine for NexusFlow."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "NexusFlow Team" }
+]
+keywords = ["analytics", "data-engineering", "dag", "clustering", "forecasting", "profiling"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = []
+
+[project.scripts]
+nexusflow = "nexusflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nexusflow*"]
+
+[tool.unittest]
+start-directory = "tests"
+pattern = "test_*.py"
